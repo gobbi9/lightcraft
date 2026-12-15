@@ -950,7 +950,7 @@ fn stale_rename_never_takes_a_replacement_file() {
     let photo = Photo::new(id, source("a.jpg"), "a.jpg", "JPEG", 16, 16, "");
     s.commit("Add", Op::AddPhoto { photo: Box::new(photo) }).unwrap();
     let plans = s.plan_rename_with(&fs, &[id], "Trip", 1);
-    s.commit("Relink", Op::Relink { id, file_name: "b.jpg".into(), source: source("b.jpg"), format: None }).unwrap();
+    s.commit("Relink", Op::Relink { id, file_name: "b.jpg".into(), source: source("b.jpg"), format: None, kind: None }).unwrap();
     let before = fs.listing();
     assert!(s.apply_rename_with(&fs, &plans).is_err());
     assert_eq!(fs.listing(), before);
